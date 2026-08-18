@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+
+# Test output
+.vscode-test/
+.vscode-test-dist/
+coverage/
+
+# Packaged extensions
+*.vsix
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# opencode session exports
+session-*.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/*.local

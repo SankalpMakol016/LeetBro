@@ -1,0 +1,230 @@
+{
+  "name": "leetbro",
+  "displayName": "LeetBro",
+  "description": "Solve LeetCode problems directly inside VS Code: browse problems, open solutions, run tests and submit — without leaving the editor.",
+  "version": "0.1.0",
+  "publisher": "leetbro",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "leetcode",
+    "competitive programming",
+    "coding interview",
+    "algorithms"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/LeetBro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/LeetBro/issues"
+  },
+  "homepage": "https://github.com/your-org/LeetBro#readme",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:leetbro.problems",
+    "onCommand:leetbro.signIn",
+    "onCommand:leetbro.signOut",
+    "onCommand:leetbro.pickProblem",
+    "onCommand:leetbro.refreshProblems",
+    "onCommand:leetbro.runTests",
+    "onCommand:leetbro.submitSolution",
+    "onCommand:leetbro.openDescription"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "leetbro",
+          "title": "LeetBro",
+          "icon": "assets/icons/leetbro.svg"
+        }
+      ]
+    },
+    "views": {
+      "leetbro": [
+        {
+          "id": "leetbro.problems",
+          "name": "Problems",
+          "icon": "assets/icons/leetbro.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "leetbro.signIn",
+        "title": "LeetBro: Sign In"
+      },
+      {
+        "command": "leetbro.signOut",
+        "title": "LeetBro: Sign Out"
+      },
+      {
+        "command": "leetbro.pickProblem",
+        "title": "LeetBro: Open Problem…"
+      },
+      {
+        "command": "leetbro.refreshProblems",
+        "title": "LeetBro: Refresh Problems"
+      },
+      {
+        "command": "leetbro.runTests",
+        "title": "LeetBro: Run Tests",
+        "icon": "$(play)"
+      },
+      {
+        "command": "leetbro.submitSolution",
+        "title": "LeetBro: Submit Solution",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "leetbro.openDescription",
+        "title": "LeetBro: Open Problem Description"
+      },
+      {
+        "command": "leetbro.openProblem",
+        "title": "LeetBro: Open Problem"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "leetbro.openProblem",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "leetbro.refreshProblems",
+          "when": "view == leetbro.problems",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "leetbro.openDescription",
+          "when": "view == leetbro.problems && viewItem == problem",
+          "group": "inline"
+        },
+        {
+          "command": "leetbro.openProblem",
+          "when": "view == leetbro.problems && viewItem == problem",
+          "group": "inline@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "leetbro.runTests",
+          "when": "editorLangId == python || editorLangId == cpp || editorLangId == c || editorLangId == java || editorLangId == javascript || editorLangId == typescript || editorLangId == go || editorLangId == rust || editorLangId == kotlin || editorLangId == csharp",
+          "group": "navigation@100"
+        },
+        {
+          "command": "leetbro.submitSolution",
+          "when": "editorLangId == python || editorLangId == cpp || editorLangId == c || editorLangId == java || editorLangId == javascript || editorLangId == typescript || editorLangId == go || editorLangId == rust || editorLangId == kotlin || editorLangId == csharp",
+          "group": "navigation@101"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "leetbro.runTests",
+          "when": "editorLangId == python || editorLangId == cpp || editorLangId == c || editorLangId == java || editorLangId == javascript || editorLangId == typescript || editorLangId == go || editorLangId == rust || editorLangId == kotlin || editorLangId == csharp",
+          "group": "leetbro"
+        },
+        {
+          "command": "leetbro.submitSolution",
+          "when": "editorLangId == python || editorLangId == cpp || editorLangId == c || editorLangId == java || editorLangId == javascript || editorLangId == typescript || editorLangId == go || editorLangId == rust || editorLangId == kotlin || editorLangId == csharp",
+          "group": "leetbro"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "LeetBro",
+      "properties": {
+        "leetbro.defaultLanguage": {
+          "type": "string",
+          "enum": [
+            "c",
+            "cpp",
+            "csharp",
+            "java",
+            "javascript",
+            "python",
+            "python3",
+            "typescript",
+            "golang",
+            "rust",
+            "kotlin"
+          ],
+          "default": "python3",
+          "description": "Default language used when opening a problem. If the problem has no template for this language, a language picker is shown instead."
+        },
+        "leetbro.workspaceFolder": {
+          "type": "string",
+          "default": "leetbro",
+          "description": "Folder (relative to the workspace root) where LeetBro stores solution files."
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "leetbro.easy",
+        "description": "Color of Easy problems in the LeetBro view.",
+        "defaults": {
+          "dark": "#3fb950",
+          "light": "#1a7f37",
+          "highContrast": "#3fb950"
+        }
+      },
+      {
+        "id": "leetbro.medium",
+        "description": "Color of Medium problems in the LeetBro view.",
+        "defaults": {
+          "dark": "#d29922",
+          "light": "#9a6700",
+          "highContrast": "#d29922"
+        }
+      },
+      {
+        "id": "leetbro.hard",
+        "description": "Color of Hard problems in the LeetBro view.",
+        "defaults": {
+          "dark": "#f85149",
+          "light": "#cf222e",
+          "highContrast": "#f85149"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js --production",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "test": "npm run typecheck && npm run lint && vitest run",
+    "test:unit": "vitest run",
+    "test:integration": "node esbuild.js --production && node test/integration/runTests.mjs",
+    "package": "npm run build && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.2.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.8.1",
+    "mocha": "^11.8.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0",
+    "vitest": "^4.1.11"
+  }
+}
