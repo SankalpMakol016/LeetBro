@@ -13,8 +13,8 @@ export function registerProblemCommands(deps: CommandDeps): vscode.Disposable[] 
     ),
     vscode.commands.registerCommand(COMMANDS.pickProblem, () => guard(deps.logger, () => pickProblem(deps))),
     vscode.commands.registerCommand(COMMANDS.refreshProblems, () => guard(deps.logger, () => refreshProblems(deps))),
-    vscode.commands.registerCommand(COMMANDS.openDescription, () =>
-      guard(deps.logger, () => openDescription(deps)),
+    vscode.commands.registerCommand(COMMANDS.openDescription, (node?: ProblemNode) =>
+      guard(deps.logger, () => openDescription(deps, node?.problem)),
     ),
   ];
 }
@@ -97,7 +97,11 @@ async function openProblem(deps: CommandDeps, problem: ProblemSummary | undefine
   await deps.descriptionView.show(detail);
 }
 
-async function openDescription(deps: CommandDeps): Promise<void> {
+async function openDescription(deps: CommandDeps, problem?: ProblemSummary): Promise<void> {
+  if (problem) {
+    await deps.descriptionView.show(await deps.problems.getProblemDetail(problem.slug));
+    return;
+  }
   const editor = vscode.window.activeTextEditor;
   if (!editor) {
     void vscode.window.showErrorMessage(
