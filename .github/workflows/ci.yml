@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Build
+        run: npm run build
+
+      - name: Packaging validation
+        run: npx vsce package --no-dependencies --out /tmp/leetbro.vsix
+
+      - name: Integration tests (extension host)
+        run: xvfb-run -a npm run test:integration
+        env:
+          LEETBRO_TEST_DISABLE_NETWORK: '1'
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: leetbro-vsix
+          path: /tmp/leetbro.vsix
+          if-no-files-found: error

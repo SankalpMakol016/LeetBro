@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify tag matches package version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PACKAGE_VERSION="$(node -p "require('./package.json').version")"
+          test "$TAG_VERSION" = "$PACKAGE_VERSION" || {
+            echo "Tag ${GITHUB_REF_NAME} does not match package version ${PACKAGE_VERSION}";
+            exit 1;
+          }
+
+      - name: Test and build
+        run: |
+          npm run typecheck
+          npm run lint
+          npm run test:unit
+          npm run build
+
+      - name: Package extension
+        run: npx vsce package --no-dependencies --out leetbro-${{ github.ref_name }}.vsix
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: LeetBro ${{ github.ref_name }}
+          generate_release_notes: true
+          files: leetbro-${{ github.ref_name }}.vsix
+
+      # Publishing to the VS Code Marketplace / Open VSX is intentionally NOT
+      # automated. Marketplace publishing requires a publisher token
+      # (vsce publish / npx ovsx publish), which must never be committed.
+      # A maintainer runs it manually after each release:
+      #
+      #   npx vsce publish --no-dependencies -p <token>
+      #   npx ovsx publish leetbro-<version>.vsix -p <token>
